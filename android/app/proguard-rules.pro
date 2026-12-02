@@ -1,0 +1,2 @@
+-keep class com.pocketcam.NativeBridge { *; }
+-keepclassmembers class com.pocketcam.NativeBridge { *; }

@@ -1,0 +1,166 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.pocketcam"
+4    android:versionCode="1"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="29"
+9        android:targetSdkVersion="35" />
+10
+11    <uses-permission android:name="android.permission.CAMERA" />
+11-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:4:5-65
+11-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:4:22-62
+12    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+12-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:5:5-71
+12-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:5:22-68
+13    <uses-permission android:name="android.permission.INTERNET" />
+13-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:6:5-67
+13-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:6:22-64
+14    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+14-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:7:5-79
+14-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:7:22-76
+15    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+15-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:8:5-76
+15-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:8:22-73
+16    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+16-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:9:5-86
+16-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:9:22-83
+17    <uses-permission android:name="android.permission.WAKE_LOCK" />
+17-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:10:5-68
+17-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:10:22-65
+18    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+18-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:11:5-77
+18-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:11:22-74
+19    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+19-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:12:5-84
+19-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:12:22-81
+20    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+20-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:13:5-88
+20-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:13:22-85
+21    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+21-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:14:5-77
+21-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:14:22-74
+22    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+22-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:15:5-95
+22-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:15:22-92
+23
+24    <uses-feature
+24-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:17:5-19:36
+25        android:name="android.hardware.camera.any"
+25-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:18:9-51
+26        android:required="false" />
+26-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:19:9-33
+27
+28    <permission
+28-->[androidx.core:core:1.15.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\e98b2d398843556b3f5358436743898a\workspace\transformed\core-1.15.0\AndroidManifest.xml:22:5-24:47
+29        android:name="com.pocketcam.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+29-->[androidx.core:core:1.15.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\e98b2d398843556b3f5358436743898a\workspace\transformed\core-1.15.0\AndroidManifest.xml:23:9-81
+30        android:protectionLevel="signature" />
+30-->[androidx.core:core:1.15.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\e98b2d398843556b3f5358436743898a\workspace\transformed\core-1.15.0\AndroidManifest.xml:24:9-44
+31
+32    <uses-permission android:name="com.pocketcam.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+32-->[androidx.core:core:1.15.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\e98b2d398843556b3f5358436743898a\workspace\transformed\core-1.15.0\AndroidManifest.xml:26:5-97
+32-->[androidx.core:core:1.15.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\e98b2d398843556b3f5358436743898a\workspace\transformed\core-1.15.0\AndroidManifest.xml:26:22-94
+33
+34    <application
+34-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:21:5-42:19
+35        android:allowBackup="false"
+35-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:22:9-36
+36        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+36-->[androidx.core:core:1.15.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\e98b2d398843556b3f5358436743898a\workspace\transformed\core-1.15.0\AndroidManifest.xml:28:18-86
+37        android:debuggable="true"
+38        android:extractNativeLibs="false"
+39        android:label="@string/app_name"
+39-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:23:9-41
+40        android:supportsRtl="false"
+40-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:24:9-36
+41        android:theme="@style/Theme.Relay" >
+41-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:25:9-43
+42        <activity
+42-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:27:9-36:20
+43            android:name="com.pocketcam.MainActivity"
+43-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:28:13-41
+44            android:exported="true"
+44-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:29:13-36
+45            android:launchMode="singleTop"
+45-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:30:13-43
+46            android:screenOrientation="portrait" >
+46-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:31:13-49
+47            <intent-filter>
+47-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:32:13-35:29
+48                <action android:name="android.intent.action.MAIN" />
+48-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:33:17-69
+48-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:33:25-66
+49
+50                <category android:name="android.intent.category.LAUNCHER" />
+50-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:34:17-77
+50-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:34:27-74
+51            </intent-filter>
+52        </activity>
+53
+54        <service
+54-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:38:9-41:65
+55            android:name="com.pocketcam.StreamForegroundService"
+55-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:39:13-52
+56            android:exported="false"
+56-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:40:13-37
+57            android:foregroundServiceType="camera|microphone" />
+57-->C:\Projects\Relay\android\app\src\main\AndroidManifest.xml:41:13-62
+58
+59        <provider
+59-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:24:9-32:20
+60            android:name="androidx.startup.InitializationProvider"
+60-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:25:13-67
+61            android:authorities="com.pocketcam.androidx-startup"
+61-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:26:13-68
+62            android:exported="false" >
+62-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:27:13-37
+63            <meta-data
+63-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+64                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+64-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+65                android:value="androidx.startup" />
+65-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+66        </provider>
+67
+68        <receiver
+68-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+69            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+69-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+70            android:directBootAware="false"
+70-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+71            android:enabled="true"
+71-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+72            android:exported="true"
+72-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+73            android:permission="android.permission.DUMP" >
+73-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+74            <intent-filter>
+74-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+75                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+75-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+75-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+76            </intent-filter>
+77            <intent-filter>
+77-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+78                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+78-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+78-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+79            </intent-filter>
+80            <intent-filter>
+80-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+81                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+81-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+81-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+82            </intent-filter>
+83            <intent-filter>
+83-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+84                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+84-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+84-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\mlfad\.gradle\caches\9.1.0\transforms\3b7fe51fb49ba3cc13654e9a774ec1f4\workspace\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+85            </intent-filter>
+86        </receiver>
+87    </application>
+88
+89</manifest>

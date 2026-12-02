@@ -1,0 +1,22 @@
+com.pocketcam
+id blackoutOverlay
+id btnBatteryGuidance
+id btnBlackout
+id btnToggleService
+id dashboardView
+id rootContainer
+id txtBlackoutHint
+id txtConnectionStatus
+id txtEndpointIp
+id txtGuidanceNote
+id txtModeStatus
+id txtTelemetry
+layout activity_main
+string app_name
+string blackout_hint
+string btn_battery
+string btn_blackout
+string btn_start_service
+string btn_stop_service
+string subtitle_endpoints
+style Theme_Relay

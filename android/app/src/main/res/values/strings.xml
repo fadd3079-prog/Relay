@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Relay</string>
+    <string name="subtitle_endpoints">TCP :19877  •  ADB pocketcam_sock</string>
+    <string name="btn_start_service">Start Relay Service</string>
+    <string name="btn_stop_service">Stop Relay Service</string>
+    <string name="btn_blackout">AMOLED Blackout Mode</string>
+    <string name="btn_battery">Battery &amp; Background Settings</string>
+    <string name="blackout_hint">Relay Active  •  Double-tap anywhere to wake</string>
+</resources>

@@ -1,3 +1,4 @@
+use std::path::PathBuf;
 use std::process::Command;
 use std::time::Duration;
 
@@ -33,7 +34,44 @@ pub fn parse_adb_devices(stdout: &str) -> Vec<String> {
     serials
 }
 
-fn hidden_command(program: &str) -> Command {
+fn resolve_adb_candidates() -> Vec<PathBuf> {
+    let mut list = vec![PathBuf::from("adb")];
+    #[cfg(target_os = "windows")]
+    {
+        for var in ["LOCALAPPDATA", "ANDROID_HOME", "ANDROID_SDK_ROOT"] {
+            if let Ok(base) = std::env::var(var) {
+                let candidate = if var == "LOCALAPPDATA" {
+                    PathBuf::from(base).join("Android\\Sdk\\platform-tools\\adb.exe")
+                } else {
+                    PathBuf::from(base).join("platform-tools\\adb.exe")
+                };
+                if candidate.is_file() {
+                    list.push(candidate);
+                }
+            }
+        }
+    }
+    #[cfg(target_os = "linux")]
+    {
+        for var in ["ANDROID_HOME", "ANDROID_SDK_ROOT"] {
+            if let Ok(base) = std::env::var(var) {
+                let candidate = PathBuf::from(base).join("platform-tools/adb");
+                if candidate.is_file() {
+                    list.push(candidate);
+                }
+            }
+        }
+        if let Ok(home) = std::env::var("HOME") {
+            let candidate = PathBuf::from(home).join("Android/Sdk/platform-tools/adb");
+            if candidate.is_file() {
+                list.push(candidate);
+            }
+        }
+    }
+    list
+}
+
+fn hidden_command(program: &std::path::Path) -> Command {
     let mut cmd = Command::new(program);
     #[cfg(target_os = "windows")]
     {
@@ -45,13 +83,29 @@ fn hidden_command(program: &str) -> Command {
 }
 
 fn probe_and_forward() -> AdbEvent {
-    let Ok(output) = hidden_command("adb").arg("devices").output() else {
+    let mut adb_bin: Option<PathBuf> = None;
+    let mut devices_stdout = None;
+
+    for candidate in resolve_adb_candidates() {
+        match hidden_command(&candidate).arg("devices").output() {
+            Ok(out) => {
+                adb_bin = Some(candidate);
+                if out.status.success() {
+                    devices_stdout = Some(String::from_utf8_lossy(&out.stdout).into_owned());
+                }
+                break;
+            }
+            Err(_) => continue,
+        }
+    }
+
+    let Some(adb) = adb_bin else {
         return AdbEvent::AdbMissing;
     };
-    if !output.status.success() {
+    let Some(stdout) = devices_stdout else {
         return AdbEvent::NoDevice;
-    }
-    let stdout = String::from_utf8_lossy(&output.stdout);
+    };
+
     let serials = parse_adb_devices(&stdout);
     let Some(serial) = serials.into_iter().next() else {
         return AdbEvent::NoDevice;
@@ -59,7 +113,7 @@ fn probe_and_forward() -> AdbEvent {
 
     let tcp_spec = format!("tcp:{ADB_LOCAL_PORT}");
     let sock_spec = format!("localabstract:{ANDROID_ABSTRACT_SOCKET}");
-    let fwd = hidden_command("adb")
+    let fwd = hidden_command(&adb)
         .args(["-s", &serial, "forward", &tcp_spec, &sock_spec])
         .output();
 

@@ -33,3 +33,7 @@ windows = { workspace = true, features = [
     "Win32_System_Com",
     "Win32_System_Memory",
 ] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+pipewire = { version = "0.10", features = ["v0_3_49"] }
+v4l = "0.14"
