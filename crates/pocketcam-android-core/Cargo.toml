@@ -1,0 +1,23 @@
+[package]
+name = "pocketcam-android-core"
+description = "PocketCam Android NDK sender core: Opus encoder, lock-free muxer, ADB/TCP/mDNS transport & JNI bridge"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+bytes.workspace = true
+log.workspace = true
+mdns-sd.workspace = true
+opus.workspace = true
+pocketcam-proto.workspace = true
+rtrb.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+android_logger = "0.15"
+jni = "0.22"

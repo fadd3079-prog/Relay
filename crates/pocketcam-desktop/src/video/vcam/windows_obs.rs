@@ -61,7 +61,9 @@ impl ObsVirtualCamSink {
         }
 
         // Fail cleanly if OBS Studio or another writer already owns the shared mapping.
-        if let Ok(existing) = unsafe { OpenFileMappingW(FILE_MAP_READ.0, false, w!("OBSVirtualCamVideo")) } {
+        if let Ok(existing) =
+            unsafe { OpenFileMappingW(FILE_MAP_READ.0, false, w!("OBSVirtualCamVideo")) }
+        {
             let _ = unsafe { CloseHandle(existing) };
             return Err(VideoError::VirtualCamBusy);
         }
@@ -100,7 +102,9 @@ impl ObsVirtualCamSink {
         unsafe {
             std::ptr::write_bytes(base.as_ptr(), 0, std::mem::size_of::<QueueHeader>());
         }
-        header.state.store(SHARED_QUEUE_STATE_STARTING, Ordering::Relaxed);
+        header
+            .state
+            .store(SHARED_QUEUE_STATE_STARTING, Ordering::Relaxed);
         // Safety: initialized exclusively by this writer before marking READY.
         unsafe {
             let h_mut = &mut *base.as_ptr().cast::<QueueHeader>();
@@ -141,7 +145,10 @@ impl ObsVirtualCamSink {
         }
 
         let header = unsafe { &*self.base.as_ptr().cast::<QueueHeader>() };
-        let inc = header.write_idx.fetch_add(1, Ordering::Relaxed).wrapping_add(1);
+        let inc = header
+            .write_idx
+            .fetch_add(1, Ordering::Relaxed)
+            .wrapping_add(1);
         let slot = (inc as usize) % 3;
         let slot_ptr = unsafe { self.base.as_ptr().add(self.offsets[slot]) };
 
@@ -155,7 +162,9 @@ impl ObsVirtualCamSink {
         }
 
         header.read_idx.store(inc, Ordering::Release);
-        header.state.store(SHARED_QUEUE_STATE_READY, Ordering::Release);
+        header
+            .state
+            .store(SHARED_QUEUE_STATE_READY, Ordering::Release);
         Ok(())
     }
 }
@@ -163,7 +172,9 @@ impl ObsVirtualCamSink {
 impl Drop for ObsVirtualCamSink {
     fn drop(&mut self) {
         let header = unsafe { &*self.base.as_ptr().cast::<QueueHeader>() };
-        header.state.store(SHARED_QUEUE_STATE_STOPPING, Ordering::Release);
+        header
+            .state
+            .store(SHARED_QUEUE_STATE_STOPPING, Ordering::Release);
         let _ = unsafe {
             UnmapViewOfFile(MEMORY_MAPPED_VIEW_ADDRESS {
                 Value: self.base.as_ptr().cast(),

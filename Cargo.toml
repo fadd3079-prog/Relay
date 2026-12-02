@@ -12,6 +12,7 @@ anyhow = "1"
 bytes = "1"
 cpal = "0.18"
 eframe = { version = "0.38", default-features = false, features = ["wgpu", "default_fonts", "x11", "wayland"] }
+image = { version = "0.25", default-features = false, features = ["ico"] }
 log = "0.4"
 mdns-sd = "0.22"
 nnnoiseless = { version = "0.5", default-features = false }

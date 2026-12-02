@@ -1,14 +1,13 @@
 use std::mem::ManuallyDrop;
 
-use windows::Win32::Foundation::{HANDLE, RPC_E_CHANGED_MODE};
+use windows::Win32::Foundation::RPC_E_CHANGED_MODE;
 use windows::Win32::Graphics::Direct3D::{D3D_DRIVER_TYPE_HARDWARE, D3D_FEATURE_LEVEL_11_0};
 use windows::Win32::Graphics::Direct3D11::{
     D3D11_BIND_FLAG, D3D11_CPU_ACCESS_READ, D3D11_CREATE_DEVICE_BGRA_SUPPORT,
-    D3D11_CREATE_DEVICE_VIDEO_SUPPORT, D3D11_MAP_READ, D3D11_MAPPED_SUBRESOURCE,
-    D3D11_SDK_VERSION, D3D11_TEXTURE2D_DESC, D3D11_USAGE_STAGING, D3D11CreateDevice,
-    ID3D11Device, ID3D11DeviceContext, ID3D11Multithread, ID3D11Resource, ID3D11Texture2D,
+    D3D11_CREATE_DEVICE_VIDEO_SUPPORT, D3D11_MAP_READ, D3D11_MAPPED_SUBRESOURCE, D3D11_SDK_VERSION,
+    D3D11_TEXTURE2D_DESC, D3D11_USAGE_STAGING, D3D11CreateDevice, ID3D11Device,
+    ID3D11DeviceContext, ID3D11Multithread, ID3D11Resource, ID3D11Texture2D,
 };
-use windows::Win32::Graphics::Dxgi::Common::DXGI_FORMAT_NV12;
 use windows::Win32::Media::MediaFoundation::{
     CMSH264DecoderMFT, IMF2DBuffer, IMFDXGIBuffer, IMFDXGIDeviceManager, IMFSample, IMFTransform,
     MF_E_NOTACCEPTING, MF_E_TRANSFORM_NEED_MORE_INPUT, MF_E_TRANSFORM_STREAM_CHANGE,
@@ -47,17 +46,24 @@ impl ComMfGuard {
         } else if hr == RPC_E_CHANGED_MODE {
             false
         } else {
-            return Err(VideoError::MediaFoundation(format!("CoInitializeEx failed: {hr:?}")));
+            return Err(VideoError::MediaFoundation(format!(
+                "CoInitializeEx failed: {hr:?}"
+            )));
         };
 
         if let Err(err) = unsafe { MFStartup(MF_VERSION, MFSTARTUP_NOSOCKET) } {
             if should_uninit_com {
                 unsafe { CoUninitialize() };
             }
-            return Err(VideoError::MediaFoundation(format!("MFStartup failed: {err}")));
+            return Err(VideoError::MediaFoundation(format!(
+                "MFStartup failed: {err}"
+            )));
         }
 
-        Ok(Self { should_uninit_com, mf_started: true })
+        Ok(Self {
+            should_uninit_com,
+            mf_started: true,
+        })
     }
 }
 
@@ -149,7 +155,8 @@ impl MfH264Decoder {
 
         let stream_info = unsafe { mft.GetOutputStreamInfo(0) }
             .map_err(|e| VideoError::MediaFoundation(format!("GetOutputStreamInfo: {e}")))?;
-        let provides_samples = (stream_info.dwFlags & MFT_OUTPUT_STREAM_PROVIDES_SAMPLES.0 as u32) != 0;
+        let provides_samples =
+            (stream_info.dwFlags & MFT_OUTPUT_STREAM_PROVIDES_SAMPLES.0 as u32) != 0;
 
         let initial_in_cap = 1_048_576;
         let in_sample = create_sample_with_buffer(initial_in_cap as u32)?;
@@ -204,8 +211,9 @@ impl MfH264Decoder {
             Err(e) if e.code() == MF_E_NOTACCEPTING => {
                 // Drain pending output first, then retry ProcessInput.
                 let _ = self.drain_output(timestamp_us, frame)?;
-                unsafe { self.mft.ProcessInput(0, &self.in_sample, 0) }
-                    .map_err(|err| VideoError::MediaFoundation(format!("ProcessInput retry: {err}")))?;
+                unsafe { self.mft.ProcessInput(0, &self.in_sample, 0) }.map_err(|err| {
+                    VideoError::MediaFoundation(format!("ProcessInput retry: {err}"))
+                })?;
             }
             Err(e) => return Err(VideoError::MediaFoundation(format!("ProcessInput: {e}"))),
         }
@@ -328,7 +336,10 @@ impl MfH264Decoder {
         let w = self.width as usize;
         let h = self.height as usize;
         if w == 0 || h == 0 || !w.is_multiple_of(2) || !h.is_multiple_of(2) {
-            return Err(VideoError::InvalidDimensions { width: self.width, height: self.height });
+            return Err(VideoError::InvalidDimensions {
+                width: self.width,
+                height: self.height,
+            });
         }
 
         frame.resize_planes(self.width, self.height);
@@ -414,8 +425,12 @@ fn copy_dxgi_nv12_to_frame(
         st_desc.MiscFlags = 0;
         st_desc.ArraySize = 1;
         let mut staging_tex: Option<ID3D11Texture2D> = None;
-        unsafe { d3d11.device.CreateTexture2D(&st_desc, None, Some(&mut staging_tex)) }
-            .map_err(|e| VideoError::MediaFoundation(format!("CreateTexture2D staging: {e}")))?;
+        unsafe {
+            d3d11
+                .device
+                .CreateTexture2D(&st_desc, None, Some(&mut staging_tex))
+        }
+        .map_err(|e| VideoError::MediaFoundation(format!("CreateTexture2D staging: {e}")))?;
         let staging_tex = staging_tex
             .ok_or_else(|| VideoError::MediaFoundation("CreateTexture2D returned null".into()))?;
         d3d11.staging = Some((staging_tex, desc.Width, desc.Height));
@@ -426,8 +441,12 @@ fn copy_dxgi_nv12_to_frame(
         .as_ref()
         .ok_or_else(|| VideoError::MediaFoundation("missing staging texture".into()))?;
 
-    let dst_res: ID3D11Resource = staging_tex.cast().map_err(|e| VideoError::MediaFoundation(e.to_string()))?;
-    let src_res: ID3D11Resource = gpu_tex.cast().map_err(|e| VideoError::MediaFoundation(e.to_string()))?;
+    let dst_res: ID3D11Resource = staging_tex
+        .cast()
+        .map_err(|e| VideoError::MediaFoundation(e.to_string()))?;
+    let src_res: ID3D11Resource = gpu_tex
+        .cast()
+        .map_err(|e| VideoError::MediaFoundation(e.to_string()))?;
 
     unsafe {
         d3d11
@@ -446,7 +465,8 @@ fn copy_dxgi_nv12_to_frame(
     let stride = mapped.RowPitch as usize;
     let tex_height = (*tex_h as usize).max(h);
     let total_rows = tex_height + tex_height / 2;
-    let slice = unsafe { std::slice::from_raw_parts(mapped.pData.cast::<u8>(), stride * total_rows) };
+    let slice =
+        unsafe { std::slice::from_raw_parts(mapped.pData.cast::<u8>(), stride * total_rows) };
     let y_plane = &slice[..stride * h];
     // DXVA textures may align height to macroblock (e.g. 1080 -> 1088), so UV starts at `stride * tex_height`.
     let uv_plane = &slice[stride * tex_height..];
@@ -496,7 +516,6 @@ fn try_init_d3d11() -> Option<(D3D11Context, IMFDXGIDeviceManager)> {
         _manager: manager.clone(),
         staging: None,
     };
-    let _ = HANDLE::default();
     Some((ctx, manager))
 }
 
@@ -506,7 +525,9 @@ fn select_nv12_output(mft: &IMFTransform) -> Result<(), VideoError> {
         let out_type = match unsafe { mft.GetOutputAvailableType(0, idx) } {
             Ok(t) => t,
             Err(_) => {
-                return Err(VideoError::MediaFoundation("no NV12 output media type found".into()));
+                return Err(VideoError::MediaFoundation(
+                    "no NV12 output media type found".into(),
+                ));
             }
         };
         if let Ok(subtype) = unsafe { out_type.GetGUID(&MF_MT_SUBTYPE) }

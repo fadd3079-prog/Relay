@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="relay-icon.png" alt="Relay application icon" width="112" height="112">
+
 # Relay
 
 **Turn an Android phone into a low-latency webcam and microphone for your desktop.**

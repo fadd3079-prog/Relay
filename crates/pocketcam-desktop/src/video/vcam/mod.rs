@@ -58,7 +58,8 @@ impl VirtualCamManager {
     }
 
     pub fn is_freezing(&self) -> bool {
-        self.freeze_until.is_some_and(|until| Instant::now() < until)
+        self.freeze_until
+            .is_some_and(|until| Instant::now() < until)
     }
 
     /// Pushes a decoded NV12 frame to the OS virtual camera sink, storing a copy for freeze-frame.
@@ -72,7 +73,9 @@ impl VirtualCamManager {
         self.freeze_until = None;
         let expected = (width as usize) * (height as usize) * 3 / 2;
         if nv12.len() < expected {
-            return Err(VideoError::VirtualCam("NV12 slice shorter than dimensions".into()));
+            return Err(VideoError::VirtualCam(
+                "NV12 slice shorter than dimensions".into(),
+            ));
         }
 
         if self.last_nv12.len() != expected {
@@ -80,8 +83,14 @@ impl VirtualCamManager {
         }
         if mirror {
             self.mirror_scratch.resize(expected, 0);
-            mirror_nv12_horizontal(&nv12[..expected], &mut self.mirror_scratch, width as usize, height as usize);
-            self.last_nv12.copy_from_slice(&self.mirror_scratch[..expected]);
+            mirror_nv12_horizontal(
+                &nv12[..expected],
+                &mut self.mirror_scratch,
+                width as usize,
+                height as usize,
+            );
+            self.last_nv12
+                .copy_from_slice(&self.mirror_scratch[..expected]);
         } else {
             self.last_nv12.copy_from_slice(&nv12[..expected]);
         }

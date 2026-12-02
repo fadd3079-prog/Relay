@@ -13,7 +13,7 @@ pub use vcam::VirtualCamManager;
 #[cfg(test)]
 mod tests {
     use openh264::encoder::Encoder;
-    use openh264::formats::YUVBuffer;
+    use openh264::formats::{RgbSliceU8, YUVBuffer};
     use pocketcam_proto::VideoFrameKind;
 
     use super::*;
@@ -32,7 +32,7 @@ mod tests {
                 rgb[idx + 2] = 40;
             }
         }
-        let yuv = YUVBuffer::from_rgb8(&rgb, w, h);
+        let yuv = YUVBuffer::from_rgb8_source(RgbSliceU8::new(&rgb, (w, h)));
         let bitstream = enc.encode(&yuv).unwrap().to_vec();
 
         let mut dec = H264Decoder::new_software().unwrap();
@@ -46,7 +46,10 @@ mod tests {
         assert_eq!((frame.width, frame.height), (w as u32, h as u32));
         assert_eq!(frame.nv12.len(), w * h * 3 / 2);
         assert_eq!(frame.rgba.len(), w * h * 4);
-        assert!(frame.rgba[0] > frame.rgba[2], "red channel should exceed blue");
+        assert!(
+            frame.rgba[0] > frame.rgba[2],
+            "red channel should exceed blue"
+        );
     }
 
     #[test]

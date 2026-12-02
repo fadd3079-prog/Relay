@@ -111,7 +111,7 @@ impl H264Decoder {
             self.sps_pps_cache.clear();
             self.sps_pps_cache.extend_from_slice(data);
             self.needs_config_prepend = false;
-            return self.decode_raw(data, timestamp_us, frame);
+            return decode_inner(&mut self.inner, data, timestamp_us, frame);
         }
 
         // Prepend cached SPS/PPS to the first keyframe after startup or decoder fallback.
@@ -128,7 +128,7 @@ impl H264Decoder {
             data
         };
 
-        match self.decode_raw(payload, timestamp_us, frame) {
+        match decode_inner(&mut self.inner, payload, timestamp_us, frame) {
             Ok(produced) => Ok(produced),
             Err(err) => {
                 // If Windows hardware MFT rejects a mid-stream parameter change, swap cleanly to OpenH264.
@@ -137,32 +137,36 @@ impl H264Decoder {
                     log::warn!("MF decoder failed ({err}), falling back to OpenH264");
                     self.inner = InnerDecoder::OpenH264(Box::new(new_openh264()?));
                     if !self.sps_pps_cache.is_empty() {
-                        let _ = self.decode_raw(&self.sps_pps_cache.clone(), timestamp_us, frame);
+                        let _ =
+                            decode_inner(&mut self.inner, &self.sps_pps_cache, timestamp_us, frame);
                     }
-                    return self.decode_raw(payload, timestamp_us, frame);
+                    return decode_inner(&mut self.inner, payload, timestamp_us, frame);
                 }
                 Err(err)
             }
         }
     }
+}
 
-    fn decode_raw(
-        &mut self,
-        annex_b: &[u8],
-        timestamp_us: u32,
-        frame: &mut VideoFrame,
-    ) -> Result<bool, VideoError> {
-        match &mut self.inner {
-            #[cfg(target_os = "windows")]
-            InnerDecoder::MediaFoundation(mf) => mf.decode(annex_b, timestamp_us, frame),
-            InnerDecoder::OpenH264(dec) => decode_openh264(dec, annex_b, timestamp_us, frame),
-        }
+fn decode_inner(
+    inner: &mut InnerDecoder,
+    annex_b: &[u8],
+    timestamp_us: u32,
+    frame: &mut VideoFrame,
+) -> Result<bool, VideoError> {
+    match inner {
+        #[cfg(target_os = "windows")]
+        InnerDecoder::MediaFoundation(mf) => mf.decode(annex_b, timestamp_us, frame),
+        InnerDecoder::OpenH264(dec) => decode_openh264(dec, annex_b, timestamp_us, frame),
     }
 }
 
 fn new_openh264() -> Result<OpenH264Core, VideoError> {
     let cfg = OpenH264Config::default();
-    Ok(OpenH264Core::with_api_config(openh264::OpenH264API::from_source(), cfg)?)
+    Ok(OpenH264Core::with_api_config(
+        openh264::OpenH264API::from_source(),
+        cfg,
+    )?)
 }
 
 fn decode_openh264(
@@ -178,7 +182,10 @@ fn decode_openh264(
         };
         let (w, h) = yuv.dimensions();
         if w == 0 || h == 0 || !w.is_multiple_of(2) || !h.is_multiple_of(2) {
-            return Err(VideoError::InvalidDimensions { width: w as u32, height: h as u32 });
+            return Err(VideoError::InvalidDimensions {
+                width: w as u32,
+                height: h as u32,
+            });
         }
         frame.resize_planes(w as u32, h as u32);
         frame.timestamp_us = timestamp_us;
