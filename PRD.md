@@ -1,6 +1,7 @@
 # PRODUCT REQUIREMENTS DOCUMENT (PRD)
 
-**Project Name:** PocketCam Core (`pocketcam`)  
+**Project Name:** Relay (`pocketcam` workspace identifier)  
+**Android App Display Name:** Relay  
 **Version:** 1.0.0-spec  
 **Architecture Paradigm:** Rust-First, Zero-Copy Hardware Pipeline, Deterministic Low-Latency  
 **Target Hardware (Sender):** Android smartphones with Camera2, H.264 MediaCodec, and AudioRecord support; ARM64 (`arm64-v8a`) is the initial native target  
@@ -23,7 +24,7 @@ AI Agent **MUST** obey the following constraints throughout all code generation 
 
 ## 2. SYSTEM ARCHITECTURE OVERVIEW
 
-PocketCam transforms an Android smartphone into an ultra-low-latency, broadcast-grade USB/Wireless Webcam and Microphone.
+Relay transforms an Android smartphone into an ultra-low-latency, broadcast-grade USB/Wireless Webcam and Microphone.
 
 ```text
 +-------------------------------------------------------------------+
@@ -192,7 +193,7 @@ Sent immediately upon connection and whenever camera lenses switch:
      - `Raw`: Gain adjustment only.
      - `Clean`: `DenoiseState::process_frame` (RNNoise AI noise suppression) + Gain.
      - `Studio`: `DenoiseState::process_frame` + smooth RMS **Noise Gate** (configurable threshold `-60 dB` to `-10 dB`, fast attack `5ms`, smooth release `80ms`) + Soft Limiter (`-0.5 dBFS` ceiling).
-   - Push processed `f32` audio into a lock-free `rtrb` ring buffer consumed by the `cpal` output callback routed to the virtual microphone device (e.g., `CABLE Input` on Windows, `PocketCam Virtual Mic` PipeWire node on Linux).
+   - Push processed `f32` audio into a lock-free `rtrb` ring buffer consumed by the `cpal` output callback routed to the virtual microphone device (e.g., `CABLE Input` on Windows, `Relay Virtual Mic` PipeWire node on Linux).
 3. **Hardware Video Decoding & Virtual Camera Output:**
    - Decode incoming H.264 Annex-B NAL units using hardware acceleration (`D3D11VA` on Windows, `VAAPI`/`NVDEC` on Linux, fallback to `openh264`).
    - Apply GPU mirror/flip transformation if toggled by the user.

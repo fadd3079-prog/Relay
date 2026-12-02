@@ -1,6 +1,6 @@
 <div align="center">
 
-# PocketCam
+# Relay
 
 **Turn an Android phone into a low-latency webcam and microphone for your desktop.**
 
@@ -12,9 +12,9 @@
 
 </div>
 
-PocketCam is a Rust-first project for streaming camera video and microphone audio from an Android phone to a Windows or Linux desktop. The design prioritizes low latency, predictable resource use, and a small native codebase.
+Relay is a Rust-first project for streaming camera video and microphone audio from an Android phone to a Windows or Linux desktop. The design prioritizes low latency, predictable resource use, and a small native codebase.
 
-> **Development status:** PocketCam is an early-stage project. The protocol crate and desktop audio-processing library are implemented; the Android application, network transport, desktop application UI, and video pipeline are not yet available. See [Project Status](#project-status) before trying to use it as a webcam.
+> **Development status:** Relay is an early-stage project. The protocol crate and desktop audio-processing library are implemented; the Android application, network transport, desktop application UI, and video pipeline are not yet available. See [Project Status](#project-status) before trying to use it as a webcam.
 
 ## Contents
 
@@ -24,7 +24,7 @@ PocketCam is a Rust-first project for streaming camera video and microphone audi
 - [Workspace](#workspace)
 - [Requirements](#requirements)
 - [Build and Test](#build-and-test)
-- [Running PocketCam](#running-pocketcam)
+- [Running Relay](#running-relay)
 - [Platform Support](#platform-support)
 - [Protocol Overview](#protocol-overview)
 - [Contributing](#contributing)
@@ -167,7 +167,7 @@ This protocol-only test command currently passes (17 unit tests). Re-run the wor
 
 Cargo places build artifacts under `target/`. The repository `.gitignore` excludes this directory.
 
-## Running PocketCam
+## Running Relay
 
 There is no runnable desktop application yet: `pocketcam-desktop` currently builds as a library and the workspace has no binary target. Consequently, `cargo run` is not available at this stage. The commands in [Build and Test](#build-and-test) compile and test the implemented components.
 
